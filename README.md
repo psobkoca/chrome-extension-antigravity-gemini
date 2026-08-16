@@ -4,6 +4,9 @@ A lightweight, privacy-first Manifest V3 Chrome Extension that seamlessly bridge
 
 Connect your local Antigravity brain directory (`~/.gemini/antigravity/brain`) directly from the native Gemini interface, select task plans, implementation specs, and walkthroughs, and inject structured context demarcated with clean XML tags with a single click.
 
+
+<img width="828" height="369" alt="image" src="https://github.com/user-attachments/assets/5e4c5d17-7aaa-40b8-82ea-a3223d909bfb" />
+
 ---
 
 ## Features
