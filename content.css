@@ -397,6 +397,7 @@
 }
 
 .antigravity-mode-card {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 14px;
@@ -408,10 +409,38 @@
   transition: all 0.2s ease;
 }
 
+.antigravity-mode-card.recommended {
+  border: 1.5px solid #c084fc;
+  background: rgba(192, 132, 252, 0.05);
+  box-shadow: 0 0 16px rgba(192, 132, 252, 0.12);
+}
+
+.antigravity-mode-card-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(192, 132, 252, 0.15);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  color: #c084fc;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
 .antigravity-mode-card:hover {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(168, 199, 250, 0.3);
   transform: translateY(-1px);
+}
+
+.antigravity-mode-card.recommended:hover {
+  background: rgba(192, 132, 252, 0.09);
+  border-color: #d8b4fe;
+  box-shadow: 0 0 20px rgba(192, 132, 252, 0.22);
 }
 
 .antigravity-mode-card-icon {
@@ -437,6 +466,7 @@
   font-size: 12px;
   color: #9ca3af;
   line-height: 1.4;
+  padding-right: 70px;
 }
 
 @media (prefers-color-scheme: light) {

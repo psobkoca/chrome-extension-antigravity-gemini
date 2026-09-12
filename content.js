@@ -149,7 +149,8 @@ function createModal() {
               </div>
             </div>
 
-            <div id="antigravity-mode-option-summary" class="antigravity-mode-card">
+            <div id="antigravity-mode-option-summary" class="antigravity-mode-card recommended">
+              <span class="antigravity-mode-card-badge">Recommended</span>
               <div class="antigravity-mode-card-icon">✦</div>
               <div class="antigravity-mode-card-content">
                 <div class="antigravity-mode-card-title">Project Summary Skill</div>
