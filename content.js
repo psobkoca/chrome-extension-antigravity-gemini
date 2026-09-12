@@ -142,6 +142,7 @@ function createModal() {
           <div class="antigravity-wizard-title" style="margin-bottom: 12px;">Pick workflow:</div>
           <div class="antigravity-mode-cards">
             <div id="antigravity-mode-option-brain" class="antigravity-mode-card">
+              <span class="antigravity-mode-card-badge gray">No setup - less context</span>
               <div class="antigravity-mode-card-icon">🧠</div>
               <div class="antigravity-mode-card-content">
                 <div class="antigravity-mode-card-title">Brain Folder Context</div>
