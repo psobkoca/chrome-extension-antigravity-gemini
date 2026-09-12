@@ -139,7 +139,7 @@ function createModal() {
 
         <!-- Mode Selection View -->
         <div id="antigravity-view-mode-select" style="display:none;">
-          <div class="antigravity-wizard-title" style="margin-bottom: 12px;">Choose Context Workflow</div>
+          <div class="antigravity-wizard-title" style="margin-bottom: 12px;">Pick workflow:</div>
           <div class="antigravity-mode-cards">
             <div id="antigravity-mode-option-brain" class="antigravity-mode-card">
               <div class="antigravity-mode-card-icon">🧠</div>
