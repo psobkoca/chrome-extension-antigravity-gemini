@@ -23,6 +23,33 @@ Connect your local Antigravity brain directory (`~/.gemini/antigravity/brain`) o
 
 ---
 
+### 💡 Context Modes Comparison: Brain Folder vs. Project Summary Skill
+
+| Feature | 🧠 Brain Folder Context | ✦ Project Summary Skill (Recommended) |
+| :--- | :--- | :--- |
+| **Primary Scope** | Single Session / Recent Task | Whole Project History & Architecture |
+| **Files Used** | `task.md`, `plan.md`, `walkthrough.md` | `PROJECT.md` (`~/.gemini/antigravity/brain/projects/`) |
+| **Context Depth** | Narrow / Immediate changes | Broad / Complete tech stack, architecture & milestones |
+| **Setup Required** | None (instant) | 1-minute automated wizard |
+| **Token Cost Overhead** | High (15KB - 50KB+ of raw markdown) | **Low & Optimized** (~1KB - 3KB pruned markdown) |
+
+#### ⚠️ Limitations of Raw Brain Folder Artifacts
+Relying solely on session artifacts (`task.md`, `implementation_plan.md`, `walkthrough.md`) presents key limitations for complex projects:
+- **Fragmented Memory**: Each session directory is isolated by a unique UUID. Raw artifacts describe *only* recent local changes, leaving Gemini blind to overall project goals, past decisions, or legacy features.
+- **High Token Overhead**: Ingesting un-pruned plan and walkthrough files consumes tens of thousands of tokens per prompt, filling context windows quickly.
+
+#### ✦ Why the Project Summary Skill Provides Far Superior Context
+The `update-project-summary` skill maintains a persistent, high-level `PROJECT.md` document for your entire workspace. Every time a task completes, Antigravity synthesizes recent changes into the main project summary:
+- **Global Vision**: Gives Gemini full visibility into the overall project purpose, current tech stack, and key completed milestones over time.
+- **Unified History**: Prevents context loss across chat sessions or agent restarts.
+- **Both Options Available**: Users can seamlessly choose between quick session context or deep project summary context right inside the modal interface.
+
+#### 💰 Token Cost & Overhead Comparison
+- **Brain Folder Option**: Injects multiple large session documents directly. For multi-step tasks, this can consume **15,000 to 50,000+ tokens** per injection.
+- **Project Summary Skill Option**: The skill includes automatic pruning rules (e.g., squashing the oldest 10 milestone entries into condensed summary paragraphs whenever milestones exceed 15 entries). This maintains a tight **1,000 to 3,000 token footprint**, yielding a **70% to 90% reduction in token overhead** while providing richer, long-term project context.
+
+---
+
 ### 2. Interactive Setup Wizard
 
 When configuring the **Project Summary Skill**, the extension guides you through a step-by-step wizard:
