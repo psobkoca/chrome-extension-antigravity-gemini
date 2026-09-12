@@ -387,3 +387,180 @@
 .antigravity-modal-status-container .antigravity-modal-btn {
   margin-top: 14px;
 }
+
+/* Mode Selection Cards */
+.antigravity-mode-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.antigravity-mode-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.antigravity-mode-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(168, 199, 250, 0.3);
+  transform: translateY(-1px);
+}
+
+.antigravity-mode-card-icon {
+  font-size: 22px;
+  color: #c084fc;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.antigravity-mode-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.antigravity-mode-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e3e3e3;
+}
+
+.antigravity-mode-card-desc {
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+@media (prefers-color-scheme: light) {
+  .antigravity-mode-card {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .antigravity-mode-card:hover {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(11, 87, 208, 0.3);
+  }
+  .antigravity-mode-card-title {
+    color: #1f1f1f;
+  }
+  .antigravity-mode-card-desc {
+    color: #5f6368;
+  }
+}
+
+/* Wizard Steps & Code Preview */
+.antigravity-wizard-step {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.antigravity-wizard-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e3e3e3;
+}
+
+.antigravity-wizard-subtitle {
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+.antigravity-code-preview {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  max-height: 180px;
+  overflow-y: auto;
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #a8c7fa;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (prefers-color-scheme: light) {
+  .antigravity-wizard-title {
+    color: #1f1f1f;
+  }
+  .antigravity-wizard-subtitle {
+    color: #5f6368;
+  }
+  .antigravity-code-preview {
+    background: #f4f6f8;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #0b57d0;
+  }
+}
+
+/* Copyable Command Box */
+.antigravity-command-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(168, 199, 250, 0.08);
+  border: 1px solid rgba(168, 199, 250, 0.25);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #e3e3e3;
+  margin-top: 4px;
+}
+
+.antigravity-copy-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 6px;
+  color: #a8c7fa;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.antigravity-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Notice Box */
+.antigravity-notice-box {
+  background: rgba(192, 132, 252, 0.08);
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 12px;
+  color: #d8b4fe;
+  line-height: 1.45;
+}
+
+@media (prefers-color-scheme: light) {
+  .antigravity-command-box {
+    background: rgba(11, 87, 208, 0.05);
+    border-color: rgba(11, 87, 208, 0.2);
+    color: #1f1f1f;
+  }
+  .antigravity-copy-btn {
+    background: rgba(11, 87, 208, 0.1);
+    color: #0b57d0;
+  }
+  .antigravity-notice-box {
+    background: rgba(147, 51, 234, 0.05);
+    border-color: rgba(147, 51, 234, 0.2);
+    color: #6b21a8;
+  }
+}
+
