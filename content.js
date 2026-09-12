@@ -221,7 +221,10 @@ To safely append recent milestones and update the tech stack in the persistent P
         <!-- Project Picker View (Normal Interface) -->
         <div id="antigravity-view-picker" style="display:none;">
           <div class="antigravity-modal-field" id="antigravity-modal-field-select">
-            <label for="antigravity-modal-select">Select Active Project</label>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="antigravity-modal-select">Select Active Project</label>
+              <button id="antigravity-btn-open-wizard" style="background: none; border: none; color: #c084fc; font-size: 11px; cursor: pointer; text-decoration: underline;">⚙️ Setup Skill</button>
+            </div>
             <select id="antigravity-modal-select" class="antigravity-modal-select-el">
               <option value="" disabled selected>Choose a project...</option>
             </select>
@@ -278,7 +281,19 @@ To safely append recent milestones and update the tech stack in the persistent P
   });
 
   document.getElementById('antigravity-mode-option-summary').addEventListener('click', () => {
-    showView('wizard-1');
+    if (connectionState === 'connected') {
+      showView('wizard-2');
+    } else {
+      showView('wizard-1');
+    }
+  });
+
+  document.getElementById('antigravity-btn-open-wizard').addEventListener('click', () => {
+    if (connectionState === 'connected') {
+      showView('wizard-2');
+    } else {
+      showView('wizard-1');
+    }
   });
 
   // Wizard Listeners
@@ -501,11 +516,11 @@ function handleProjectChange() {
   if (project.hasWalkthrough) {
     wtCheck.disabled = false;
     wtCard.classList.remove('disabled');
-    wtCard.checked = !project.hasProjectSummary;
+    wtCheck.checked = !project.hasProjectSummary;
   } else {
     wtCheck.disabled = true;
     wtCard.classList.add('disabled');
-    wtCard.checked = false;
+    wtCheck.checked = false;
   }
   
   validateInjectButton();
@@ -614,6 +629,20 @@ function handleConnectResponse(status, errorMsg) {
   }
 }
 
+function handleConnectGeminiRootResponse(status, errorMsg) {
+  if (status === 'success') {
+    connectionState = 'connected';
+    showView('wizard-2');
+  } else {
+    connectionState = 'not_configured';
+    const statusEl = document.getElementById('antigravity-modal-status');
+    if (statusEl) {
+      statusEl.className = 'antigravity-modal-status-container error active';
+      statusEl.innerText = errorMsg || 'Connecting ~/.gemini/ folder failed or was cancelled.';
+    }
+  }
+}
+
 function handleCreateSkillResponse(status, errorMsg) {
   const btn = document.getElementById('antigravity-btn-create-skill');
   if (btn) btn.disabled = false;
@@ -690,8 +719,12 @@ window.addEventListener('message', (event) => {
     handleListProjectsResponse(status, projects, message);
   }
   
-  else if (action === 'ANTIGRAVITY_CONNECT_FOLDER_RESPONSE' || action === 'ANTIGRAVITY_CONNECT_GEMINI_ROOT_RESPONSE') {
+  else if (action === 'ANTIGRAVITY_CONNECT_FOLDER_RESPONSE') {
     handleConnectResponse(status, message);
+  }
+
+  else if (action === 'ANTIGRAVITY_CONNECT_GEMINI_ROOT_RESPONSE') {
+    handleConnectGeminiRootResponse(status, message);
   }
   
   else if (action === 'ANTIGRAVITY_CREATE_SKILL_RESPONSE') {
@@ -729,4 +762,3 @@ document.addEventListener('click', () => {
 });
 
 scanAndInjectMenu();
-
