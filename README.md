@@ -1,8 +1,10 @@
-# Antigravity Context Injector for Gemini
+# Antigravity Context Injector for Google Gemini™
 
-✦ **Antigravity Context Injector** is a Manifest V3 Chrome Extension that natively connects your local **Google Antigravity** coding workspace memory directly into [gemini.google.com](https://gemini.google.com).
+A lightweight, privacy-first Manifest V3 Chrome Extension that seamlessly bridges your local Google Antigravity workspace context into Google Gemini web chats.
 
-With one click from Gemini's prompt attachment menu, you can inject full project memory, task checklists, implementation plans, and walkthrough changes into Gemini prompts.
+Connect your local Antigravity brain directory (`~/.gemini/antigravity/brain`) or global project summaries directly from the native Gemini interface, select your workspace, choose your artifacts or project summary (`PROJECT.md`), and inject structured context demarcated with clean XML tags with a single click.
+
+<img width="828" height="369" alt="image" src="https://github.com/user-attachments/assets/5e4c5d17-7aaa-40b8-82ea-a3223d909bfb" />
 
 ---
 
@@ -13,7 +15,7 @@ With one click from Gemini's prompt attachment menu, you can inject full project
 - ✦ **Project Summary Skill (Recommended)**
   - Sets up the global `update-project-summary` skill to maintain a persistent `PROJECT.md` file across sessions.
   - Automatically updates tech stack, project overview, and completed key milestones.
-  - Injects full project context (`PROJECT.md`) directly into Gemini prompts.
+  - Injects full project memory (`PROJECT.md`) directly into Gemini prompts.
 
 - 🧠 **Brain Folder Context**
   - Connects your local `~/.gemini/antigravity/brain` directory.
@@ -51,19 +53,85 @@ When configuring the **Project Summary Skill**, the extension guides you through
 
 ---
 
-## 🚀 Installation & Setup
+## 🏗️ Architecture Overview
 
-1. Clone or download this repository.
-2. Open Google Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the extension directory (`chrome-extension-antigravity-gemini`).
-5. Open or refresh [gemini.google.com](https://gemini.google.com).
-6. Click the **+** (plus) icon next to the prompt input box and choose **Antigravity Context**.
+Chrome Manifest V3 limits isolated content scripts from directly invoking window file pickers like `showDirectoryPicker()`. Antigravity Context Injector resolves this with a dual-world communication bridge:
+
+```mermaid
+flowchart LR
+    subgraph PageContext["gemini.google.com Tab"]
+        direction TB
+
+        subgraph IsolatedWorld["Isolated World (content.js)"]
+            A1["Observe Gemini '+' Menu"]
+            A2["Render Injected Modal & Wizard UI"]
+            A3["Insert Context into Chat Box"]
+        end
+
+        subgraph MainWorld["Main World (main-world.js)"]
+            B1["File System Access API"]
+            B2["IndexedDB Handle Storage"]
+            B3["Read Workspace & Summary Markdown Files"]
+            B4["Write Skills & Append Global Config"]
+        end
+
+        IsolatedWorld <-->|"window.postMessage"| MainWorld
+    end
+```
 
 ---
 
-## 🔒 Privacy & Security
+## 🚀 Installation (Developer / Unpacked)
 
-- **100% Local**: File handles are stored securely in Chrome's IndexedDB sandbox. No files, code, or paths are ever transmitted to external servers.
-- **Explicit Access**: Folder access permissions are controlled entirely by Chrome's native security prompts.
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/psobkoca/chrome-extension-antigravity-gemini.git
+   cd chrome-extension-antigravity-gemini
+   ```
+2. Open Google Chrome and navigate to `chrome://extensions`.
+3. Enable **Developer mode** via the toggle in the top-right corner.
+4. Click **Load unpacked** and select the extension directory.
+5. Open [Google Gemini](https://gemini.google.com).
+
+---
+
+## 💡 Usage Guide
+
+1. Navigate to [gemini.google.com](https://gemini.google.com).
+2. Click the **+** (plus attachment) icon next to the chat prompt input.
+3. Select **Antigravity Context** from the menu.
+4. Pick your workflow (**Project Summary Skill** or **Brain Folder Context**).
+5. Follow the quick setup wizard if using Project Summary Skill for the first time.
+6. Choose the desired active project, select the context files to include, and click **Inject Context**.
+7. Type your instruction below the demarcation separator and send your prompt.
+
+---
+
+## 📁 Repository Structure
+
+```
+├── manifest.json         # Extension Manifest V3 configuration
+├── background.js         # Lightweight background service worker
+├── content.js            # Isolated world script (DOM mutation, Modal & Wizard UI)
+├── content.css           # Modal, wizard, and menu styling
+├── main-world.js         # Main world script (File System Access, Skill Writer & IndexedDB)
+├── popup.html            # Extension popup guide
+├── popup.js              # Popup interaction logic
+├── popup.css             # Popup UI styles
+└── CHROMEWEBSTORE.md     # Chrome Web Store listing metadata
+```
+
+---
+
+## 🔒 Security & Privacy
+
+- `https://gemini.google.com/*`: The host permission used to render the modal UI and inject context into your active Gemini session.
+- **Zero-Cloud / Privacy-First**: All directory handles and permissions are stored locally in IndexedDB scoped strictly to your browser session on `gemini.google.com`. No telemetry, analytics, or third-party servers.
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
 
