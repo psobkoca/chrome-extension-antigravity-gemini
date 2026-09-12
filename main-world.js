@@ -141,7 +141,19 @@ async function checkPermissionState() {
 
     const permission = await handleToCheck.queryPermission({ mode: 'read' });
     if (permission === 'granted') {
-      postResponse('ANTIGRAVITY_CHECK_PERMISSION_RESPONSE', { status: 'granted' });
+      let skillExists = false;
+      if (rootHandle) {
+        try {
+          const configDir = await rootHandle.getDirectoryHandle('config');
+          const skillsDir = await configDir.getDirectoryHandle('skills');
+          const skillSubDir = await skillsDir.getDirectoryHandle('update-project-summary');
+          const skillFileHandle = await skillSubDir.getFileHandle('SKILL.md');
+          if (skillFileHandle) skillExists = true;
+        } catch (e) {
+          skillExists = false;
+        }
+      }
+      postResponse('ANTIGRAVITY_CHECK_PERMISSION_RESPONSE', { status: 'granted', skillExists });
     } else {
       postResponse('ANTIGRAVITY_CHECK_PERMISSION_RESPONSE', { status: 'permission_required' });
     }

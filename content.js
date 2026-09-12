@@ -572,11 +572,15 @@ function handleInject() {
 }
 
 // Response handlers
-function handleCheckPermissionResponse(status) {
+function handleCheckPermissionResponse(status, skillExists) {
   if (status === 'granted') {
     connectionState = 'connected';
-    showView('picker');
-    loadProjects();
+    if (skillExists === false) {
+      showView('wizard-2');
+    } else {
+      showView('picker');
+      loadProjects();
+    }
   } else {
     connectionState = 'not_configured';
     showView('mode-select');
@@ -712,7 +716,7 @@ window.addEventListener('message', (event) => {
   if (typeof action !== 'string' || !action.startsWith('ANTIGRAVITY_')) return;
   
   if (action === 'ANTIGRAVITY_CHECK_PERMISSION_RESPONSE') {
-    handleCheckPermissionResponse(status);
+    handleCheckPermissionResponse(status, event.data.skillExists);
   }
   
   else if (action === 'ANTIGRAVITY_LIST_PROJECTS_RESPONSE') {
